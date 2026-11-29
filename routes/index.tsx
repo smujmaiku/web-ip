@@ -10,7 +10,7 @@ export function HomePage(ctx: AppContext) {
 	);
 }
 
-export const handlers = define.handlers({
+export const handler = define.handlers({
 	GET: (ctx) => {
 		const { isCurl, remoteIp } = ctx.state;
 
