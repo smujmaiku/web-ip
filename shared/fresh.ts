@@ -1,6 +1,7 @@
 import { App as FreshApp, type Context, createDefine } from 'fresh';
 
 export interface State {
+	isCurl?: boolean;
 	remoteIp?: string;
 }
 

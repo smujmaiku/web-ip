@@ -1,10 +1,23 @@
-import type { PageProps } from 'fresh';
-import type { State } from '@/shared/fresh.ts';
+import { type AppContext, define } from '@/shared/fresh.ts';
 
-export default function Home(props: PageProps<unknown, State>) {
+export function HomePage(ctx: AppContext) {
+	const { remoteIp } = ctx.state;
+
 	return (
 		<main class='p-2'>
-			{props.state.remoteIp}
+			{remoteIp}
 		</main>
 	);
 }
+
+export const handlers = define.handlers({
+	GET: (ctx) => {
+		const { isCurl, remoteIp } = ctx.state;
+
+		if (isCurl) {
+			return new Response(remoteIp || '');
+		}
+
+		return ctx.render(HomePage(ctx), { status: 200 });
+	},
+});

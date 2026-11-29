@@ -1,12 +1,12 @@
 import { assert, assertEquals, assertStringIncludes } from '@std/assert';
 import AppWrapper from '@/routes/_app.tsx';
-import Home from '@/routes/index.tsx';
+import { HomePage } from '@/routes/index.tsx';
 import { App } from '@/shared/fresh.ts';
 
 // fsRoutes() needs the Vite build, so wire routes by hand
 const handler = new App()
 	.appWrapper(AppWrapper)
-	.route('/', { component: Home })
+	.route('/', { component: HomePage })
 	.handler();
 
 Deno.test('GET / returns an HTML page', async () => {
