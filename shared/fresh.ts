@@ -1,7 +1,7 @@
 import { App as FreshApp, type Context, createDefine } from 'fresh';
 
 export interface State {
-	state?: never;
+	remoteIp?: string;
 }
 
 export type AppContext = Context<State>;
