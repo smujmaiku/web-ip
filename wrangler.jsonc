@@ -1,0 +1,8 @@
+{
+	"name": "web-ip",
+	"main": "_fresh/server.js",
+	"compatibility_date": "2026-09-01",
+	"assets": {
+		"directory": "_fresh/client"
+	}
+}
