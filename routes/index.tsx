@@ -3,7 +3,7 @@ import type { State } from '@/shared/fresh.ts';
 
 export default function Home(props: PageProps<unknown, State>) {
 	return (
-		<main>
+		<main class='p-2'>
 			{props.state.remoteIp}
 		</main>
 	);
